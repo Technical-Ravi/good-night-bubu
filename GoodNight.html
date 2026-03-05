@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Night My Love ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at center, #1a0a2e 0%, #050505 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+
+        /* Night View Stars */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: blink 2s infinite ease-in-out;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            color: #ff2e63;
+            user-select: none;
+            z-index: 1;
+            animation: floatUp 5s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 0 30px rgba(255, 46, 99, 0.3);
+        }
+
+        h1 {
+            color: #ff2e63;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 46, 99, 0.6);
+        }
+
+        .shayari {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #fff1f1;
+            font-weight: 300;
+        }
+
+        .btn-voice {
+            background: #ff2e63;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 46, 99, 0.5);
+            transition: 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-voice:active { transform: scale(0.9); }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Good Night, Shruti ❤️</h1>
+        
+        <div class="shayari">
+            Chand ki chandni, sitaron ki bahaar,<br>
+            Aapki har raat ho khushiyon se gulzar.<br>
+            Khwabon mein bhi mile mera hi sath aapko,<br>
+            Sote hue bhi mahsoos ho mera beshumar pyar.
+        </div>
+
+        <button class="btn-voice" onclick="playSurprise()">Surprise Suno 🔊</button>
+
+        <div class="footer">Created with ❤️ by Ravi</div>
+    </div>
+
+    <script>
+        // Star animation setup
+        for (let i = 0; i < 150; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            let size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(star);
+        }
+
+        // Heart animation setup
+        setInterval(() => {
+            let heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 400);
+
+        // Voice Message
+        function playSurprise() {
+            const text = "I love you Shruti... main tumse bahut pyaar karta hoon. Shubh Ratri!";
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'hi-IN';
+            msg.rate = 0.8; // Slow and deep voice
+
+            // Trying to select a Hindi Male voice
+            let voices = window.speechSynthesis.getVoices();
+            let selectedVoice = voices.find(v => v.name.includes('Hindi') && v.name.includes('Male')) || 
+                                voices.find(v => v.lang === 'hi-IN');
+            
+            if (selectedVoice) msg.voice = selectedVoice;
+            window.speechSynthesis.speak(msg);
+        }
+
+        // Fix for mobile voice loading
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    </script>
+</body>
+</html>
